@@ -1,0 +1,63 @@
+Version 0.5.1 (2024-04-03)
+--------------------------
+Add support for AWS China regions (#29)
+
+Version 0.5.0 (2024-02-05)
+--------------------------
+Update LICENSE to SLULA (#26)
+Bump version to v2.2.8 (#27)
+
+Version 0.4.3 (2024-01-16)
+--------------------------
+Bump service module to 0.2.1 (#24)
+
+Version 0.4.2 (2023-06-22)
+--------------------------
+Bump service module to v0.2.0 (#23)
+
+Version 0.4.1 (2023-03-08)
+--------------------------
+Bump service module to v0.1.1 (#21)
+
+Version 0.4.0 (2023-02-27)
+--------------------------
+Use service module and leverage IMDSv2 (#18)
+Bump app_version to 2.2.6 (#19)
+
+Version 0.3.1 (2022-11-25)
+--------------------------
+Change default instance_type to t3a.micro (#17)
+
+Version 0.3.0 (2022-11-23)
+--------------------------
+Increase memory allocation for application (#13)
+Bump app_version to 2.2.5 (#14)
+Bump copyright to 2021-2022 (#15)
+Support output.s3.partitionFormat in HOCON config file (#12)
+
+Version 0.2.1 (2022-01-07)
+--------------------------
+Bump S3 Loader to 2.1.3 (#10)
+
+Version 0.2.0 (2021-08-30)
+--------------------------
+Leverage CloudWatch Logs as default (#8)
+
+Version 0.1.3 (2021-08-12)
+--------------------------
+Update License badge to use HTTPS (#4)
+Add Terraform Registry badge (#3)
+Add badge for source application repository (#6)
+Add support for CloudWatch logs (#5)
+
+Version 0.1.2 (2021-07-08)
+--------------------------
+Make buffer limits configurable (#2)
+
+Version 0.1.1 (2021-07-08)
+--------------------------
+Enable auto-scaling for KCL table (#1)
+
+Version 0.1.0 (2021-07-07)
+--------------------------
+Initial release

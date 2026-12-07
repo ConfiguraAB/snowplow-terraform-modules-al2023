@@ -1,0 +1,35 @@
+readonly CONFIG_DIR=/opt/snowplow/config
+
+sudo mkdir -p $${CONFIG_DIR}
+
+sudo base64 --decode << EOF > $${CONFIG_DIR}/collector.hocon
+${config_b64}
+EOF
+
+%{ if is_private_ecr_registry }
+aws ecr get-login-password --region ${region} | docker login --username AWS --password-stdin ${private_ecr_registry}
+%{ endif ~}
+
+sudo docker run \
+  -d \
+  --name collector \
+  --restart always \
+  --network host \
+  --memory=${container_memory} \
+%{ if cloudwatch_logs_enabled ~}
+  --log-driver awslogs \
+  --log-opt awslogs-group=${cloudwatch_log_group_name} \
+  --log-opt awslogs-stream=$(get_instance_id) \
+%{ else ~}
+  --log-opt max-size=10m \
+  --log-opt max-file=5 \
+%{ endif ~}
+  --mount type=bind,source=$${CONFIG_DIR},target=/snowplow/config \
+  --env JDK_JAVA_OPTIONS='${java_opts}' \
+  --env INSTANCE_ID=$(get_instance_id) \
+  --env ACCEPT_LIMITED_USE_LICENSE=${accept_limited_use_license} \
+  -p ${port}:${port} \
+  ${private_ecr_registry}snowplow/scala-stream-collector-${sink_type}:${version} \
+  --config /snowplow/config/collector.hocon
+
+${telemetry_script}

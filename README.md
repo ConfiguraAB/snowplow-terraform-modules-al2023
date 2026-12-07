@@ -1,0 +1,11 @@
+A mono-repository containing all 6 forked Snowplow Terraform modules that were released under SLULA v1.0. The main intention behind this fork is to upgrade the `service-ec2` modules to support AL2023. 
+
+List of compatible (SLULA v1.0) versions we could use for all 6 of our terraform modules, as of 7th December, 2026.
+| Component | Latest Module Version | Default App Version | Latest App Version | <mark>SLULA 1.0 Compliant Module Version</mark> | <mark>SLULA 1.0 Compliant App Version</mark> | Links for Verification |
+| ------ | ------ | ------ | ------ | ----- | ----- | ----- |
+| Enrich | `0.7.3` | `6.2.1` | `6.15.0` | `0.6.1` | `5.0.0` | Module: [Updated to v1.1 in 0.7.0](https://github.com/snowplow-devops/terraform-aws-enrich-kinesis-ec2/releases/tag/v0.7.0)<br>App: [Updated to v1.1 in 5.2.0, no 5.1.x](https://github.com/snowplow/enrich/releases/tag/5.2.0)|
+| Redshift Loader | `0.4.2` | `6.1.5` | `6.9.0` | `0.3.0` | `6.9.0` | Module: [Updated to v1.1 in 0.4.0](https://github.com/snowplow-devops/terraform-aws-redshift-loader-ec2/releases/tag/v0.4.0)<br>App: [Didn't update yet?](https://github.com/snowplow/snowplow-rdb-loader?tab=License-1-ov-file#)|
+| Transformer Kinesis | `0.5.2` | `6.1.5` | `6.9.0` | `0.4.1` | `6.9.0` | Module: [Updated to v1.1 in 0.5.0](https://github.com/snowplow-devops/terraform-aws-transformer-kinesis-ec2/releases/tag/v0.5.0)<br>App: [Didn't update yet?](https://github.com/snowplow/snowplow-rdb-loader?tab=License-1-ov-file#)|
+| Collector | `0.10.3` | `3.7.0` | `3.10.0` | `0.9.1` | `3.2.1` | Module: [Updated to v1.1 in 0.10.0](https://github.com/snowplow-devops/terraform-aws-collector-kinesis-ec2/releases/tag/v0.10.0)<br>App: [Updated to v1.1 in 3.3.0](https://github.com/snowplow/stream-collector/releases/tag/3.3.0) |
+| S3 Loader | `0.6.2` | `3.0.0` | `3.3.0` | `0.5.1` | `2.2.9` | Module: [Updated to v1.1 in 0.6.0](https://github.com/snowplow-devops/terraform-aws-s3-loader-kinesis-ec2/releases/tag/v0.6.0)<br>App: [Updated to v1.1 in 2.3.0](https://github.com/snowplow/snowplow-s3-loader/releases/tag/2.3.0) |
+| Iglu Server | `0.6.3` | `0.14.1` | `0.15.3` | `0.5.1` | `0.12.1` | Module: [Updated to v1.1 in 0.6.0](https://github.com/snowplow-devops/terraform-aws-iglu-server-ec2/releases/tag/v0.6.0)<br>App: [Updated to v1.1 in 0.14.0, no 0.13.x](https://github.com/snowplow/iglu-server/releases/tag/0.14.0) |
