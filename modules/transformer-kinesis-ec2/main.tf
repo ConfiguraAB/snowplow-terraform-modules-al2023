@@ -1,6 +1,17 @@
+# Modified by Configura from snowplow-devops/terraform-aws-transformer-kinesis-ec2@v0.4.1 (SLULA 1.0):
+# - Upgraded service-ec2 to 0.3.5 (Apache 2.0, Amazon Linux 2023)
+# - Upgraded telemetry to 0.6.3 (Apache 2.0) and ec2-instance-type-metrics to 0.1.3 (Apache 2.0)
+# - Renamed amazon_linux_2_ami_id to amazon_linux_2023_ami_id
+#
+# This software is made available by Snowplow Analytics, Ltd.,
+# under the terms of the Snowplow Limited Use License Agreement, Version 1.0
+# located at https://docs.snowplow.io/limited-use-license-1.0
+# BY INSTALLING, DOWNLOADING, ACCESSING, USING OR DISTRIBUTING ANY PORTION
+# OF THE SOFTWARE, YOU AGREE TO THE TERMS OF SUCH LICENSE AGREEMENT.
+
 locals {
   module_name    = "transformer-kinesis-ec2"
-  module_version = "0.4.1"
+  module_version = "0.4.1-al2023"
 
   app_name    = "transformer-kinesis"
   app_version = var.app_version
@@ -79,7 +90,7 @@ locals {
 
 module "telemetry" {
   source  = "snowplow-devops/telemetry/snowplow"
-  version = "0.5.0"
+  version = "0.6.3"
 
   count = var.telemetry_enabled ? 1 : 0
 
@@ -310,7 +321,7 @@ resource "aws_security_group_rule" "egress_udp_123" {
 
 module "instance_type_metrics" {
   source  = "snowplow-devops/ec2-instance-type-metrics/aws"
-  version = "0.1.2"
+  version = "0.1.3"
 
   instance_type = var.instance_type
 }
@@ -391,7 +402,7 @@ locals {
     iglu_resolver_b64 = base64encode(local.iglu_resolver)
     version           = local.app_version
 
-    telemetry_script = join("", module.telemetry.*.amazon_linux_2_user_data)
+    telemetry_script = join("", module.telemetry.*.amazon_linux_2023_user_data)
 
     cloudwatch_logs_enabled   = var.cloudwatch_logs_enabled
     cloudwatch_log_group_name = local.cloudwatch_log_group_name
@@ -407,13 +418,13 @@ locals {
 
 module "service" {
   source  = "snowplow-devops/service-ec2/aws"
-  version = "0.2.1"
+  version = "0.3.5"
 
   user_supplied_script = local.user_data
   name                 = var.name
   tags                 = local.tags
 
-  amazon_linux_2_ami_id       = var.amazon_linux_2_ami_id
+  amazon_linux_2023_ami_id    = var.amazon_linux_2023_ami_id
   instance_type               = var.instance_type
   ssh_key_name                = var.ssh_key_name
   iam_instance_profile_name   = aws_iam_instance_profile.instance_profile.name

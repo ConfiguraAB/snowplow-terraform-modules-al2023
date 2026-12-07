@@ -1,3 +1,14 @@
+# Modified by Configura from snowplow-devops/terraform-aws-collector-kinesis-ec2@v0.9.1 (SLULA 1.0):
+# - Upgraded service-ec2 to 0.3.5 (Apache 2.0, Amazon Linux 2023)
+# - Upgraded telemetry to 0.6.3 (Apache 2.0) and ec2-instance-type-metrics to 0.1.3 (Apache 2.0)
+# - Renamed amazon_linux_2_ami_id to amazon_linux_2023_ami_id
+#
+# This software is made available by Snowplow Analytics, Ltd.,
+# under the terms of the Snowplow Limited Use License Agreement, Version 1.0
+# located at https://docs.snowplow.io/limited-use-license-1.0
+# BY INSTALLING, DOWNLOADING, ACCESSING, USING OR DISTRIBUTING ANY PORTION
+# OF THE SOFTWARE, YOU AGREE TO THE TERMS OF SUCH LICENSE AGREEMENT.
+
 variable "accept_limited_use_license" {
   description = "Acceptance of the SLULA terms (https://docs.snowplow.io/limited-use-license-1.0/)"
   type        = bool
@@ -92,8 +103,8 @@ variable "max_size" {
   type        = number
 }
 
-variable "amazon_linux_2_ami_id" {
-  description = "The AMI ID to use which must be based of of Amazon Linux 2; by default the latest community version is used"
+variable "amazon_linux_2023_ami_id" {
+  description = "The AMI ID to use which must be based of of Amazon Linux 2023; by default the latest community version is used"
   default     = ""
   type        = string
 }
