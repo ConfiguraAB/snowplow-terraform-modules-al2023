@@ -27,6 +27,14 @@ sudo docker run \
   --env JDK_JAVA_OPTIONS='${java_opts}' \
   --env ACCEPT_LIMITED_USE_LICENSE=${accept_limited_use_license} \
   --env INSTANCE_ID=$(get_instance_id) \
+%{ if sentry_enabled ~}
+%{ if sentry_environment != "" ~}
+  --env SENTRY_ENVIRONMENT='${sentry_environment}' \
+%{ endif ~}
+  --env SENTRY_SERVERNAME='${sentry_server_name}' \
+  --env SENTRY_RELEASE='${sentry_module_name}@${version}' \
+  --env SENTRY_TAGS="module:${sentry_module_name},instance_id:$(get_instance_id)" \
+%{ endif ~}
   ${private_ecr_registry}snowplow/snowplow-enrich-kinesis:${version} \
   --config /snowplow/config/enrich.hocon \
   --iglu-config ${resolver} \

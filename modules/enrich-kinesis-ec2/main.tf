@@ -392,6 +392,9 @@ locals {
 
     assets_update_period = var.assets_update_period
 
+    sentry_enabled = var.sentry_enabled
+    sentry_dsn     = var.sentry_dsn
+
     telemetry_disable          = !var.telemetry_enabled
     telemetry_collector_uri    = join("", module.telemetry.*.collector_uri)
     telemetry_collector_port   = 443
@@ -421,6 +424,11 @@ locals {
     is_private_ecr_registry = local.is_private_ecr_registry
     private_ecr_registry    = var.private_ecr_registry
     region                  = data.aws_region.current.name
+
+    sentry_enabled     = var.sentry_enabled
+    sentry_environment = var.sentry_environment
+    sentry_server_name = var.name
+    sentry_module_name = local.module_name
   })
 }
 

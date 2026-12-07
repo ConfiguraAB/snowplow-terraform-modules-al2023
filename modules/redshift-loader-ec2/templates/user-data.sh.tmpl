@@ -27,6 +27,14 @@ sudo docker run \
   --env ACCEPT_LIMITED_USE_LICENSE=${accept_limited_use_license} \
   --env INSTANCE_ID=$(get_instance_id) \
   --env REDSHIFT_PASSWORD=$${redshift_password} \
+%{ if sentry_enabled ~}
+%{ if sentry_environment != "" ~}
+  --env SENTRY_ENVIRONMENT='${sentry_environment}' \
+%{ endif ~}
+  --env SENTRY_SERVERNAME='${sentry_server_name}' \
+  --env SENTRY_RELEASE='${sentry_module_name}@${version}' \
+  --env SENTRY_TAGS="module:${sentry_module_name},instance_id:$(get_instance_id)" \
+%{ endif ~}
   ${private_ecr_registry}snowplow/rdb-loader-redshift:${version} \
   --config ${config_b64} \
   --iglu-config ${iglu_resolver_b64}

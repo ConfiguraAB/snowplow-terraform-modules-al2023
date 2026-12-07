@@ -295,6 +295,9 @@ locals {
     time_limit_ms = var.time_limit_ms
 
     partition_format = var.partition_format
+
+    sentry_enabled = var.sentry_enabled
+    sentry_dsn     = var.sentry_dsn
   })
 
   user_data = templatefile("${path.module}/templates/user-data.sh.tmpl", {
@@ -317,6 +320,11 @@ locals {
     is_private_ecr_registry = local.is_private_ecr_registry
     private_ecr_registry    = var.private_ecr_registry
     region                  = data.aws_region.current.name
+
+    sentry_enabled     = var.sentry_enabled
+    sentry_environment = var.sentry_environment
+    sentry_server_name = var.name
+    sentry_module_name = local.module_name
   })
 }
 

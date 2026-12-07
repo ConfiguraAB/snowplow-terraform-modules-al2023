@@ -150,6 +150,12 @@ variable "sentry_dsn" {
   sensitive   = true
 }
 
+variable "sentry_environment" {
+  description = "Environment name reported to Sentry"
+  default     = ""
+  type        = string
+}
+
 variable "statsd_enabled" {
   description = "Whether Statsd should be enabled or not"
   default     = false

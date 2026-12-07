@@ -267,6 +267,27 @@ variable "user_provided_id" {
   default     = ""
 }
 
+# --- Monitoring
+
+variable "sentry_enabled" {
+  description = "Whether Sentry should be enabled or not"
+  default     = false
+  type        = bool
+}
+
+variable "sentry_dsn" {
+  description = "DSN for Sentry instance"
+  default     = ""
+  type        = string
+  sensitive   = true
+}
+
+variable "sentry_environment" {
+  description = "Environment name reported to Sentry"
+  default     = ""
+  type        = string
+}
+
 # --- Image Repositories
 
 variable "private_ecr_registry" {

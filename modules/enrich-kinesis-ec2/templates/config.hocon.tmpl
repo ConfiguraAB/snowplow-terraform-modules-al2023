@@ -41,6 +41,11 @@
       }
       "cloudwatch": false
     }
+%{ if sentry_enabled ~}
+    "sentry": {
+      "dsn": "${sentry_dsn}"
+    }
+%{ endif ~}
   }
 
   "telemetry": {

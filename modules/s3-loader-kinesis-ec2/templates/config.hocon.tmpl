@@ -24,5 +24,10 @@
     "byteLimit": ${byte_limit},
     "recordLimit": ${record_limit},
     "timeLimit": ${time_limit_ms}
-  }
+  }%{ if sentry_enabled ~},
+  "monitoring": {
+    "sentry": {
+      "dsn": "${sentry_dsn}"
+    }
+  }%{ endif ~}
 }

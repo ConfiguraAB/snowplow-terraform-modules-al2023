@@ -431,6 +431,11 @@ locals {
     is_redshift_password_ssm_param = local.is_redshift_password_ssm_param
     rs_password                    = var.redshift_password
     rs_password_ssm_param          = var.redshift_password_ssm_param
+
+    sentry_enabled     = var.sentry_enabled
+    sentry_environment = var.sentry_environment
+    sentry_server_name = var.name
+    sentry_module_name = local.module_name
   })
 }
 
